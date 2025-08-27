@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Yeni Profil",
+    "Projects": [
+      {
+        "Path": "StockControlAPI\\StockControlAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "StockControlWPF\\StockControlWPF.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,143 @@
+﻿<Window x:Class="StockControlWPF.Views.ItemDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Item Detail" Height="500" Width="620">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Helper: Tablolu Hücre -->
+            <!-- Her satır için 3 hücreye Border konur -->
+
+            <!-- Category -->
+            <Border Grid.Row="0" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <TextBlock Text="Category:" VerticalAlignment="Center"/>
+            </Border>
+            <Border Grid.Row="0" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Grid>
+                    <TextBlock x:Name="CategoryTextBlock" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="CategoryEditBox" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+            <Border Grid.Row="0" Grid.Column="2" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Button Content="Edit" Click="EditCategory_Click"/>
+            </Border>
+
+            <!-- Name -->
+            <Border Grid.Row="1" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <TextBlock Text="Name:" VerticalAlignment="Center"/>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Grid>
+                    <TextBlock x:Name="ItemNameTextBlock" VerticalAlignment="Center"/>
+                    <TextBox x:Name="ItemNameEditBox" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="2" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Button Content="Edit" Click="EditItemName_Click"/>
+            </Border>
+
+            <!-- Code -->
+            <Border Grid.Row="2" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <TextBlock Text="Code:" VerticalAlignment="Center"/>
+            </Border>
+            <Border Grid.Row="2" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Grid>
+                    <TextBlock x:Name="ItemCodeTextBlock" VerticalAlignment="Center"/>
+                    <TextBox x:Name="ItemCodeEditBox" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+            <Border Grid.Row="2" Grid.Column="2" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Button Content="Edit" Click="EditItemCode_Click"/>
+            </Border>
+
+            <!-- Manufacturer -->
+            <Border Grid.Row="3" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <TextBlock Text="Manufacturer:" VerticalAlignment="Center"/>
+            </Border>
+            <Border Grid.Row="3" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Grid>
+                    <TextBlock x:Name="ManufacturerTextBlock" VerticalAlignment="Center"/>
+                    <TextBox x:Name="ManufacturerEditBox" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+            <Border Grid.Row="3" Grid.Column="2" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Button Content="Edit" Click="EditManufacturer_Click"/>
+            </Border>
+
+            <!-- Supplier -->
+            <Border Grid.Row="4" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <TextBlock Text="Supplier:" VerticalAlignment="Center"/>
+            </Border>
+            <Border Grid.Row="4" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Grid>
+                    <TextBlock x:Name="SupplierTextBlock" VerticalAlignment="Center"/>
+                    <TextBox x:Name="SupplierEditBox" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+            <Border Grid.Row="4" Grid.Column="2" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Button Content="Edit" Click="EditSupplier_Click"/>
+            </Border>
+
+            <!-- Stock -->
+            <Border Grid.Row="5" Grid.Column="0" BorderBrush="Gray" BorderThickness="1">
+                <TextBlock Text="Stock:" VerticalAlignment="Center" Padding="5"/>
+            </Border>
+
+            <Border Grid.Row="5" Grid.Column="1" BorderBrush="Gray" BorderThickness="1">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5,0">
+                    <!-- Stok gösterimi -->
+                    <TextBlock x:Name="StockTextBlock" Padding="5" VerticalAlignment="Center"/>
+                    <TextBox x:Name="StockEditBox" Visibility="Collapsed" Padding="3" Width="80" Margin="5,0"/>
+
+                    <!-- Stok girilecek kutu -->
+
+                    <!-- Ekle ve Sil butonları -->
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="5" Grid.Column="2" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Button Content="Edit" Width="60" HorizontalAlignment="Center" Click="EditStock_Click"/>
+            </Border>
+
+
+            <!-- Location -->
+            <Border Grid.Row="7" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <TextBlock Text="Location:" VerticalAlignment="Center"/>
+            </Border>
+            <Border Grid.Row="7" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Grid>
+                    <TextBlock x:Name="LocationTextBlock" VerticalAlignment="Center"/>
+                    <TextBox x:Name="LocationEditBox" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+            <Border Grid.Row="7" Grid.Column="2" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Button Content="Edit" Click="EditLocation_Click"/>
+            </Border>
+
+            <!-- Save -->
+            <Border Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" BorderBrush="Gray" BorderThickness="1" Padding="5">
+                <Button Content="Save" Click="SaveButton_Click" HorizontalAlignment="Center"/>
+            </Border>
+            <Button Content="Remove" Click="RemoveStock_Click" Padding="5,2" Margin="187,4,3,4" Grid.Column="1" Grid.Row="5" Height="24"/>
+            <Button Content="Add" Click="AddStock_Click" Margin="153,0,57,0" Padding="5,2" Grid.Column="1" Grid.Row="5" Height="24" />
+            <TextBox x:Name="StockChangeBox" VerticalContentAlignment="Center" Grid.Column="1" Margin="98,4,96,4" Grid.Row="5" Height="24"/>
+        </Grid>
+    </ScrollViewer>
+</Window>

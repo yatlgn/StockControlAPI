@@ -1,0 +1,53 @@
+﻿<Window x:Class="StockControlWPF.Views.CategoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Categories" Height="400" Width="600">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Category Name Input -->
+        <!-- Category Name Input -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0 0 0 10">
+            <Grid Width="300" Margin="0 0 10 0">
+                <TextBox x:Name="CategoryNameBox"
+                 TextChanged="CategoryNameBox_TextChanged"
+                 VerticalContentAlignment="Center"
+                 Padding="5"/>
+                <TextBlock x:Name="CategoryPlaceholder"
+                   Text="Enter a category name"
+                   Foreground="Gray"
+                   Margin="5,0,0,0"
+                   VerticalAlignment="Center"
+                   IsHitTestVisible="False"
+                   Visibility="Visible"/>
+            </Grid>
+            <Button Content="Add Category" Click="AddCategory_Click" Width="120" />
+        </StackPanel>
+
+
+
+        <!-- Category DataGrid -->
+        <DataGrid x:Name="CategoryDataGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  Margin="0 0 0 10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="100" />
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Delete Button -->
+        <Button Content="Delete Selection"
+                Grid.Row="2"
+                HorizontalAlignment="Right"
+                Width="150"
+                Click="DeleteSelection_Click"/>
+    </Grid>
+</Window>
